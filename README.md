@@ -23,11 +23,14 @@ Claude (web and desktop): add the connector `https://desk.moonheron.com/mcp`
 under Settings → Connectors. ChatGPT: install MoonHeron from the plugin
 directory.
 
-| Host | Files |
-|---|---|
-| Claude Code and Claude | `.claude-plugin/plugin.json`, `.mcp.json` |
-| ChatGPT and Codex | `plugin.json`, `mcp.json` (Agent Plugins format) |
-| Both | `skills/` (copied from the MoonHeron CLI by `scripts/sync-skill`), `assets/` |
+| Folder | Host | Holds |
+|---|---|---|
+| `anthropic/` | Claude Code and Claude (directory path) | `.claude-plugin/plugin.json`, `.mcp.json` |
+| `openai/` | ChatGPT and Codex (portal ZIP) | `plugin.json`, `mcp.json` (Agent Plugins format) |
+
+Both carry the same skill, README, LICENSE and icon. `scripts/sync` copies
+them from one source each (the skill comes from the MoonHeron CLI), and
+`scripts/build` zips each folder into `dist/`.
 
 - Docs: https://moonheron.com/guide.md
 - Support: https://moonheron.com/support.html (support@moonheron.com)
