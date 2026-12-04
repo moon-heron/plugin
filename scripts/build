@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Build each host's package from HEAD into dist/ (ignored). Claude's directory
+# reads this repo from GitHub; its ZIP is for inspection and direct uploads.
+# OpenAI's portal takes its ZIP.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+v=$(jq -r .version plugin.json)
+shared=(skills assets README.md LICENSE)
+mkdir -p dist
+rm -f "dist/moonheron-claude-$v.zip" "dist/moonheron-openai-$v.zip"
+git archive --format=zip -o "dist/moonheron-claude-$v.zip" HEAD .claude-plugin .mcp.json "${shared[@]}"
+git archive --format=zip -o "dist/moonheron-openai-$v.zip" HEAD plugin.json mcp.json "${shared[@]}"
+ls dist

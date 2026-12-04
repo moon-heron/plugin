@@ -1,0 +1,21 @@
+{
+  "name": "moonheron",
+  "version": "0.1.0",
+  "description": "Hand a question to MoonHeron: it imports data, runs SQL across sources and returns an annotated report when it's ready.",
+  "author": {
+    "name": "MoonHeron, Inc.",
+    "email": "support@moonheron.com",
+    "url": "https://moonheron.com"
+  },
+  "homepage": "https://moonheron.com",
+  "keywords": [
+    "data",
+    "analysis",
+    "sql",
+    "reports",
+    "charts"
+  ],
+  "privacyPolicyUrl": "https://moonheron.com/privacy.html",
+  "repository": "https://github.com/moon-heron/plugin",
+  "license": "MIT"
+}

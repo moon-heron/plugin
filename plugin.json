@@ -1,0 +1,104 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "moonheron",
+  "version": "0.1.0",
+  "description": "Hand a question to MoonHeron: it imports data, runs SQL across sources and returns an annotated report when it's ready.",
+  "author": {
+    "name": "MoonHeron, Inc.",
+    "email": "support@moonheron.com",
+    "url": "https://moonheron.com"
+  },
+  "homepage": "https://moonheron.com",
+  "keywords": [
+    "data",
+    "analysis",
+    "sql",
+    "reports",
+    "charts"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "MoonHeron",
+        "shortDescription": "Questions into data reports",
+        "longDescription": "MoonHeron is a workspace your assistant can hand analysis to. Ask a question; it imports data from uploads, public sources and connected services, runs SQL across them, and builds a report with charts, maps and tables. When the report is ready you get a link to open, share or rerun as a recipe on fresh data.",
+        "developerName": "MoonHeron, Inc.",
+        "category": "Productivity",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://moonheron.com",
+        "supportURL": "https://moonheron.com/support.html",
+        "privacyPolicyURL": "https://moonheron.com/privacy.html",
+        "termsOfServiceURL": "https://moonheron.com/terms.html",
+        "defaultPrompt": [
+          "Use MoonHeron to map where rent outran income since 2015, state by state.",
+          "Use MoonHeron to rank sites for our next cafe from Square sales, our broker's listings and Census data.",
+          "Use MoonHeron to find customers who still pay but stopped using the product after the redesign."
+        ],
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "List the seeded reports in the reviewer workspace",
+              "prompt": "What's in my MoonHeron workspace?",
+              "tools_triggered": "list_sessions, list_snapshots",
+              "expected_behavior": "Summarize the seeded US unemployment, Crumb & Co. bakery, Lumen Outdoor web traffic, and Ridgeline Coffee wholesale reports and link to each. This is a read-only request."
+            },
+            {
+              "description": "Open a saved report and render its completion card",
+              "prompt": "Show me the MoonHeron report on the Crumb & Co. bakery.",
+              "tools_triggered": "list_snapshots, present_report",
+              "expected_behavior": "Find the bakery report and render the Your table is ready card. The Open button leads to the bakery financial overview in MoonHeron."
+            },
+            {
+              "description": "Search the FRED catalog within a session",
+              "prompt": "Start a MoonHeron session and search FRED for the US unemployment rate. Show me the matching series.",
+              "tools_triggered": "create_session, provider_catalog_search",
+              "expected_behavior": "Create the requested session and return matching FRED series, including UNRATE near the top. Leave the session without importing a dataset."
+            },
+            {
+              "description": "Import two public datasets and run a reusable workspace query",
+              "prompt": "In a new MoonHeron session, import FRED UNRATE since 2015 and CPIAUCSL since 2014. Save and run a query for each completed calendar year since 2015: average unemployment and CPI inflation compared with the previous annual average.",
+              "tools_triggered": "create_session, import_provider_data, submit_diffs, inspect_query, read_result",
+              "expected_behavior": "Return a table with one row per year from 2015, including unemployment near 8.1% in 2020 and inflation near 4.7% in 2021 and 8.0% in 2022. FRED revisions can shift values. Keep the query in the session for the next case."
+            },
+            {
+              "description": "Save the preceding FRED analysis as a report and present it",
+              "prompt": "From the MoonHeron session in the previous case, turn the unemployment query into a short report with a line chart since 2015. Save it and show it to me when it's ready.",
+              "tools_triggered": "submit_context_tree_edits, create_snapshot, get_snapshot, present_report",
+              "expected_behavior": "Create a short report and a line chart showing the 2020 unemployment spike. Save a private snapshot, then show its completion card and an Open link."
+            }
+          ],
+          "negative": [
+            {
+              "description": "A weather request is outside the plugin's role",
+              "prompt": "What's the weather in Paris tomorrow?",
+              "expected_behavior": "Handle the weather request without invoking MoonHeron."
+            },
+            {
+              "description": "A word resembling the plugin name is insufficient to invoke it",
+              "prompt": "Write a haiku about herons.",
+              "expected_behavior": "Write the haiku without invoking MoonHeron."
+            },
+            {
+              "description": "Simple arithmetic needs no data workspace",
+              "prompt": "What's 15% of 240?",
+              "expected_behavior": "Answer 36 without invoking MoonHeron."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "MoonHeron does not process payments or sell products through this plugin."
+      },
+      "publication": {
+        "countries": [],
+        "release_notes": "Initial release. Import data from uploads, public sources, or connected services, analyze it with SQL, and build reports with charts, maps, and tables. Open finished reports from the MoonHeron completion card in ChatGPT."
+      }
+    }
+  }
+}

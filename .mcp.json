@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "moonheron": {
+      "type": "http",
+      "url": "https://desk.moonheron.com/mcp"
+    }
+  }
+}

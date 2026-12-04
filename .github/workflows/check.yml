@@ -1,0 +1,47 @@
+# Required before a pull request merges into main (ruleset `main`). The Claude
+# directory publishes each new commit on main as a version, so `version` must
+# agree across both manifests and rise with every merge.
+name: check
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Manifest versions agree
+        run: |
+          claude_v=$(jq -r .version .claude-plugin/plugin.json)
+          openai_v=$(jq -r .version plugin.json)
+          if [ "$claude_v" != "$openai_v" ]; then
+            echo "::error::versions differ: .claude-plugin/plugin.json $claude_v, plugin.json $openai_v"
+            exit 1
+          fi
+
+      - name: Version rises
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+            echo "No earlier version to compare against."
+            exit 0
+          fi
+          prev=$(git show "$BASE:.claude-plugin/plugin.json" | jq -r .version)
+          cur=$(jq -r .version .claude-plugin/plugin.json)
+          highest=$(printf '%s\n%s\n' "$prev" "$cur" | sort -V | tail -1)
+          if [ "$cur" = "$prev" ] || [ "$highest" != "$cur" ]; then
+            echo "::error::raise version above $prev in both manifests"
+            exit 1
+          fi
+
+      - name: Validate
+        run: npx -y @anthropic-ai/claude-code@2.1.329 plugin validate --strict .

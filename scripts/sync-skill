@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Copy the skill from its source, the MoonHeron CLI in the mono repo, so the
+# CLI's installed skill and this plugin's stay one text. Set MOONHERON_MONO when
+# mono isn't at ~/me/mono.
+set -euo pipefail
+src="${MOONHERON_MONO:-$HOME/me/mono}/crates/moonheron-cli/src/commands/agent/skill.md"
+cp "$src" "$(dirname "$0")/../skills/moonheron/SKILL.md"
