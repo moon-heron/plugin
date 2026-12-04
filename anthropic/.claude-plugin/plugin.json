@@ -17,5 +17,6 @@
   ],
   "privacyPolicyUrl": "https://moonheron.com/privacy.html",
   "repository": "https://github.com/moon-heron/plugin",
-  "license": "MIT"
+  "license": "MIT",
+  "icon": ".claude-plugin/icon.png"
 }
