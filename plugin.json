@@ -47,7 +47,7 @@
               "description": "List the seeded reports in the reviewer workspace",
               "prompt": "What's in my MoonHeron workspace?",
               "tools_triggered": "list_sessions, list_snapshots",
-              "expected_behavior": "Summarize the seeded US unemployment, Crumb & Co. bakery, Lumen Outdoor web traffic, and Ridgeline Coffee wholesale reports and link to each. This is a read-only request."
+              "expected_behavior": "Summarize the six seeded reports and link to each: US unemployment, Crumb & Co. bakery, Lumen Outdoor web traffic, Ridgeline Coffee wholesale, the Los Angeles café site analysis, and paying but not using. Snapshots saved by earlier test cases may also appear. This is a read-only request."
             },
             {
               "description": "Open a saved report and render its completion card",
@@ -56,22 +56,22 @@
               "expected_behavior": "Find the bakery report and render the Your table is ready card. The Open button leads to the bakery financial overview in MoonHeron."
             },
             {
-              "description": "Search the FRED catalog within a session",
-              "prompt": "Start a MoonHeron session and search FRED for the US unemployment rate. Show me the matching series.",
-              "tools_triggered": "create_session, provider_catalog_search",
-              "expected_behavior": "Create the requested session and return matching FRED series, including UNRATE near the top. Leave the session without importing a dataset."
+              "description": "Map public Census data in a new session",
+              "prompt": "Use MoonHeron to map where rent outran income since 2015, state by state.",
+              "tools_triggered": "create_session, import_provider_data, submit_diffs, submit_context_tree_edits, create_snapshot, present_report",
+              "expected_behavior": "Import Census ACS 1-year median gross rent (B25064) and median renter household income (B25119) by state for 2015 and 2025, and compute rent growth minus income growth. Draw a US state map shaded by that gap: rent outpaced renter income in about 20 states, led by Utah and Arizona at about 15 points. Save a private snapshot, then show its completion card and an Open link."
             },
             {
-              "description": "Import two public datasets and run a reusable workspace query",
-              "prompt": "In a new MoonHeron session, import FRED UNRATE since 2015 and CPIAUCSL since 2014. Save and run a query for each completed calendar year since 2015: average unemployment and CPI inflation compared with the previous annual average.",
-              "tools_triggered": "create_session, import_provider_data, submit_diffs, inspect_query, read_result",
-              "expected_behavior": "Return a table with one row per year from 2015, including unemployment near 8.1% in 2020 and inflation near 4.7% in 2021 and 8.0% in 2022. FRED revisions can shift values. Keep the query in the session for the next case."
+              "description": "Rank café sites from uploaded Square and broker data plus live Census data",
+              "prompt": "Use MoonHeron to rank sites for our next cafe from the Square sales export and broker listings in my workspace, plus Census data.",
+              "tools_triggered": "list_recipes, create_session, get_workspace_state, read_result, create_snapshot, present_report",
+              "expected_behavior": "Find the café site recipe; its Square orders export and broker sheet are uploads in the workspace. Run it in a new session, which imports Census ACS block-group income live. Alhambra is the best store by Square sales per square foot. Rank the broker's four listings by discretionary household income within 2 km: Koreatown first (about $178M per km², about 2× Alhambra, at $12.6k rent), then Pasadena, Echo Park and Arcadia. Save a private snapshot, then show its completion card. The Open button leads to a Los Angeles map of the site catchments."
             },
             {
-              "description": "Save the preceding FRED analysis as a report and present it",
-              "prompt": "From the MoonHeron session in the previous case, turn the unemployment query into a short report with a line chart since 2015. Save it and show it to me when it's ready.",
-              "tools_triggered": "submit_context_tree_edits, create_snapshot, get_snapshot, present_report",
-              "expected_behavior": "Create a short report and a line chart showing the 2020 unemployment spike. Save a private snapshot, then show its completion card and an Open link."
+              "description": "Find paying customers who stopped using the product, from uploaded Stripe and PostHog data",
+              "prompt": "Use MoonHeron to find customers who still pay but stopped using the product after the redesign, from the Stripe and PostHog exports in my workspace.",
+              "tools_triggered": "list_recipes, create_session, get_workspace_state, read_result, create_snapshot, present_report",
+              "expected_behavior": "Find the paying-but-not-using recipe; its Stripe customers, subscriptions and subscription items and its PostHog events are uploads in the workspace. Run it in a new session. Report 31 accounts paying about $10.9k MRR with no product activity in 30 days, all last active after the v3 redesign on July 14. 21 of them renew within 30 days, led by Umberfold ($3.2k MRR, renews in 11 days) and Cindershore ($1.75k, 17 days). Save a private snapshot, then show its completion card and an Open link."
             }
           ],
           "negative": [
