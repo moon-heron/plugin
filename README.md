@@ -10,6 +10,25 @@ This plugin connects the hosted MoonHeron MCP server
 (`https://desk.moonheron.com/mcp`, OAuth sign-in) and adds the `moonheron`
 skill, which points the assistant at the server's own guide.
 
+## What the tools can change
+
+Besides reading your workspace and running queries, MoonHeron's tools can:
+
+- **Delete:** sessions, saved reports, recipes, uploaded files, session
+  files, provider connections and stored credentials. They can also cancel a
+  running query.
+- **Publish and share:** make a saved report viewable by anyone with its
+  link, or change who in your organization can see a recipe.
+- **Change access:** invite people to your organization by email, grant or
+  revoke organization roles, and set which teams can use a provider
+  connection.
+- **Send:** organization invitation emails, and feedback to the MoonHeron
+  team.
+- **Connect to outside services:** store credentials for services you connect
+  (for example Stripe or PostHog) and fetch data from them.
+
+MoonHeron's tools never make payments.
+
 ## Install
 
 Claude Code:
