@@ -3,7 +3,17 @@
   "mcpServers": {
     "moonheron": {
       "type": "streamable-http",
-      "url": "https://desk.moonheron.com/mcp"
+      "url": "https://desk.moonheron.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "client": {
+              "mode": "cimd"
+            }
+          }
+        }
+      }
     }
   }
 }

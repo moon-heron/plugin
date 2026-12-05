@@ -1,6 +1,6 @@
 {
   "name": "moonheron",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Hand a question to MoonHeron: it imports data, runs SQL across sources and returns an annotated report when it's ready.",
   "author": {
     "name": "MoonHeron, Inc.",
