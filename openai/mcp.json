@@ -12,7 +12,12 @@
               "mode": "cimd"
             },
             "authorizationUrl": "https://clerk.desk.moonheron.com/oauth/authorize",
-            "tokenUrl": "https://clerk.desk.moonheron.com/oauth/token"
+            "tokenUrl": "https://clerk.desk.moonheron.com/oauth/token",
+            "resource": "https://desk.moonheron.com/mcp",
+            "baseScopes": [
+              "moonheron.tools.read_write",
+              "offline_access"
+            ]
           }
         }
       }
