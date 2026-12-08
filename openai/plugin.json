@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "moonheron",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Hand a question to MoonHeron: it imports data, runs SQL across sources and returns an annotated report when it's ready.",
   "author": {
     "name": "MoonHeron, Inc.",

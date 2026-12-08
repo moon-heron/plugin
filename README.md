@@ -15,17 +15,20 @@ skill, which points the assistant at the server's own guide.
 Besides reading your workspace and running queries, MoonHeron's tools can:
 
 - **Delete:** sessions, saved reports, recipes, uploaded files, session
-  files, provider connections and stored credentials. They can also cancel a
-  running query.
+  files, provider connections and provider accounts. They can also cancel a
+  running query, and revoke a provider account's access at the provider.
 - **Publish and share:** make a saved report viewable by anyone with its
   link, or change who in your organization can see a recipe.
-- **Change access:** invite people to your organization by email, grant or
-  revoke organization roles, and set which teams can use a provider
-  connection.
-- **Send:** organization invitation emails, and feedback to the MoonHeron
-  team.
-- **Connect to outside services:** store credentials for services you connect
-  (for example Stripe or PostHog) and fetch data from them.
+- **Change access:** offer membership in your organization to an email
+  address (MoonHeron sends no email; the person accepts on MoonHeron's join
+  page), grant or revoke organization roles, and set which teams can use a
+  provider connection.
+- **Send:** feedback to the MoonHeron team.
+- **Connect to outside services:** add a provider account for a service you
+  already use (for example Stripe or PostHog) and fetch data from it. The
+  provider account starts empty: you link your account on its MoonHeron page,
+  by signing in to the service or pasting a key there. The tools never sign up
+  for an account at the service and never ask for a key.
 
 MoonHeron's tools never make payments.
 
