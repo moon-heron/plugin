@@ -17,8 +17,7 @@ matches the live server.
 - If a tool reports that sign-in is needed, ask the person to connect MoonHeron
   and sign in, then retry.
 - Where the `moonheron` CLI is available, use it for file bytes (dataset uploads
-  and downloads), `moonheron serve`, and anything the MCP tools do not cover. If
-  it reports missing credentials, run
+  and downloads) and `moonheron serve`. If it reports missing credentials, run
   `moonheron login --name "<this agent>" --method url` and show the person the
   link and comparison code to approve. Run `moonheron doctor` to diagnose setup
   problems.

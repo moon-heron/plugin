@@ -97,7 +97,7 @@
       },
       "publication": {
         "countries": [],
-        "release_notes": "Initial release. Import data from uploads, public sources, or connected services, analyze it with SQL, and build reports with charts, maps, and tables. Open finished reports from the MoonHeron completion card in ChatGPT."
+        "release_notes": "Every tool now carries its complete input schema, and the describe tool is gone. import_provider_data and the provider connection tools take a typed request per provider. Provider credentials are now provider accounts: create_provider_account adds an empty account that the person links on its MoonHeron page, and no tool takes or asks for a key. destructiveHint follows OpenAI's definition, so update_snapshot and the other tools that overwrite, revoke access or move an alias are marked destructive. Organization invitations send no email."
       }
     }
   }
