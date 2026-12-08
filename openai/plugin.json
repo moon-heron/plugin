@@ -97,7 +97,7 @@
       },
       "publication": {
         "countries": [],
-        "release_notes": "Every tool now carries its complete input schema, and the describe tool is gone. import_provider_data and the provider connection tools take a typed request per provider. Provider credentials are now provider accounts: create_provider_account adds an empty account that the person links on its MoonHeron page, and no tool takes or asks for a key. destructiveHint follows OpenAI's definition, so update_snapshot and the other tools that overwrite, revoke access or move an alias are marked destructive. Organization invitations send no email."
+        "release_notes": "Every tool now carries its complete input schema, and the describe tool is gone. import_provider_data and the provider connection tools take a typed request per provider. Provider accounts: create_provider_account adds an empty account that the person connects on its MoonHeron page. destructiveHint follows OpenAI's definition, so update_snapshot and the other tools that overwrite, revoke access or move an alias are marked destructive. Organization invitations send no email."
       }
     }
   }

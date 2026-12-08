@@ -26,9 +26,8 @@ Besides reading your workspace and running queries, MoonHeron's tools can:
 - **Send:** feedback to the MoonHeron team.
 - **Connect to outside services:** add a provider account for a service you
   already use (for example Stripe or PostHog) and fetch data from it. The
-  provider account starts empty: you link your account on its MoonHeron page,
-  by signing in to the service or pasting a key there. The tools never sign up
-  for an account at the service and never ask for a key.
+  provider account starts empty: you open its MoonHeron page and connect your
+  account there. The tools never sign up for an account at the service.
 
 MoonHeron's tools never make payments.
 
