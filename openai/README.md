@@ -10,26 +10,38 @@ This plugin connects the hosted MoonHeron MCP server
 (`https://desk.moonheron.com/mcp`, OAuth sign-in) and adds the `moonheron`
 skill, which points the assistant at the server's own guide.
 
-## What the tools can change
+## What the tools can do
 
-Besides reading your workspace and running queries, MoonHeron's tools can:
+Most tools read your workspace or run queries. These are the ones that act,
+under each kind of action:
 
-- **Delete:** sessions, saved reports, recipes, uploaded files, session
-  files, provider connections and provider accounts. They can also cancel a
-  running query, and revoke a provider account's access at the provider.
-- **Publish and share:** make a saved report viewable by anyone with its
-  link, or change who in your organization can see a recipe.
+- **Send:** one tool sends a message: feedback to the MoonHeron team.
+  MoonHeron sends no email, chat or posts; inviting someone to your
+  organization sends no email (they see the offer on MoonHeron's join page).
+  Imports, queries and connection checks send requests to services you
+  connected, to read data or test the connection (a check sends the stored key
+  or token to that service). They never post or write anything there.
+- **Publish:** make a saved report viewable by anyone with its link, or
+  private again; share a recipe with your whole organization or keep it to
+  your team; claim, free or move an organization-wide alias, which changes
+  where that link leads. New reports are saved private.
+- **Delete:** sessions, saved reports, recipes, uploaded files, session files,
+  report sections, provider connections and provider accounts. Some edits
+  replace what was there: workspace and session file edits, an import into an
+  existing table, and saving a recipe under the alias of the recipe its
+  session came from, which deletes that recipe. A running query can be
+  cancelled.
+- **Pay:** none. No tool makes a payment, buys anything or changes billing.
 - **Change access:** offer membership in your organization to an email
-  address (MoonHeron sends no email; the person accepts on MoonHeron's join
-  page), grant or revoke organization roles, and set which teams can use a
-  provider connection.
-- **Send:** feedback to the MoonHeron team.
-- **Connect to outside services:** add a provider account for a service you
-  already use (for example Stripe or PostHog) and fetch data from it. The
-  provider account starts empty: you open its MoonHeron page and connect your
-  account there. The tools never sign up for an account at the service.
+  address, grant or revoke organization roles, set which teams can use a
+  provider connection, disconnect a provider account, and revoke a provider
+  account's access at the provider. A revoke can end more than that account
+  (Google's ends every grant the Google account gave MoonHeron), and the
+  tool tells the assistant to confirm with you first.
 
-MoonHeron's tools never make payments.
+Adding a provider account (for a service you already use, such as Stripe or
+PostHog) creates an empty one: you open its MoonHeron page and connect your
+account there. The tools never sign up at a service or ask for a key.
 
 ## Install
 
