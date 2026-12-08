@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "moonheron",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "description": "Hand a question to MoonHeron: it imports data, runs SQL across sources and returns an annotated report when it's ready.",
   "author": {
     "name": "MoonHeron, Inc.",
@@ -23,7 +23,7 @@
         "shortDescription": "Questions into data reports",
         "longDescription": "MoonHeron is a workspace your assistant can hand analysis to. Ask a question; it imports data from uploads, public sources and connected services, runs SQL across them, and builds a report with charts, maps and tables. When the report is ready you get a link to open, share or rerun as a recipe on fresh data.",
         "developerName": "MoonHeron, Inc.",
-        "category": "Productivity",
+        "category": "Data & Analytics",
         "capabilities": [
           "Read",
           "Write"
@@ -97,7 +97,7 @@
       },
       "publication": {
         "countries": [],
-        "release_notes": "Every tool now carries its complete input schema, and the describe tool is gone. import_provider_data and the provider connection tools take a typed request per provider. Provider accounts: create_provider_account adds an empty account that the person connects on its MoonHeron page. destructiveHint follows OpenAI's definition, so update_snapshot and the other tools that overwrite, revoke access or move an alias are marked destructive. Organization invitations send no email. The README states, under send, publish, delete, pay and change access, what the tools can do; no tool pays."
+        "release_notes": "Every tool now carries its complete input schema, and the describe tool is gone. import_provider_data and the provider connection tools take a typed request per provider. Provider accounts: create_provider_account adds an empty account that the person connects on its MoonHeron page. destructiveHint follows OpenAI's definition, so update_snapshot and the other tools that overwrite, revoke access or move an alias are marked destructive. Organization invitations send no email. The README states, under send, publish, delete, pay and change access, what the tools can do; no tool pays. Category is now Data & Analytics."
       }
     }
   }
