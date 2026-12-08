@@ -1,47 +1,22 @@
 # MoonHeron plugin
 
-MoonHeron is a workspace your assistant can hand analysis to. Ask a question and
-it imports the data it needs, from uploads, public sources such as FRED and the
-US Census, or connected services. It runs SQL across those sources and builds a
-report with charts, maps and tables. When the report is ready, you get a card
-with a link to open it, share it, or rerun it as a recipe on fresh data.
+MoonHeron is an agent-driven workspace that connects to any structured data (databases, APIs, files and more), queries across it with SQL, and presents results in beautifully crafted reports with charts, maps and tables. Hand it a question; when the report is ready you get a card with a link to open, share, or rerun it on fresh data.
 
 This plugin connects the hosted MoonHeron MCP server
 (`https://desk.moonheron.com/mcp`, OAuth sign-in) and adds the `moonheron`
 skill, which points the assistant at the server's own guide.
 
-## What the tools can do
+## What the tools can change
 
-Most tools read your workspace or run queries. These are the ones that act,
-under each kind of action:
+Read-only outside MoonHeron. MoonHeron only reads from the databases, APIs and services you connect. It never writes, posts or deletes anything there; the only other thing it can do at a service is remove its own access when you disconnect. Everything the tools change lives inside your MoonHeron workspace.
 
-- **Send:** one tool sends a message: feedback to the MoonHeron team.
-  MoonHeron sends no email, chat or posts; inviting someone to your
-  organization sends no email (they see the offer on MoonHeron's join page).
-  Imports, queries and connection checks send requests to services you
-  connected, to read data or test the connection (a check sends the stored key
-  or token to that service). They never post or write anything there.
-- **Publish:** make a saved report viewable by anyone with its link, or
-  private again; share a recipe with your whole organization or keep it to
-  your team; claim, free or move an organization-wide alias, which changes
-  where that link leads. New reports are saved private.
-- **Delete:** sessions, saved reports, recipes, uploaded files, session files,
-  report sections, provider connections and provider accounts. Some edits
-  replace what was there: workspace and session file edits, an import into an
-  existing table, and saving a recipe under the alias of the recipe its
-  session came from, which deletes that recipe. A running query can be
-  cancelled.
-- **Pay:** none. No tool makes a payment, buys anything or changes billing.
-- **Change access:** offer membership in your organization to an email
-  address, grant or revoke organization roles, set which teams can use a
-  provider connection, disconnect a provider account, and revoke a provider
-  account's access at the provider. A revoke can end more than that account
-  (Google's ends every grant the Google account gave MoonHeron), and the
-  tool tells the assistant to confirm with you first.
+Inside your workspace, the tools can:
+- Delete or overwrite your work: sessions, reports, recipes, files and saved connections.
+- Share: publish a report by link (or make it private again), share a recipe with your organization, and change where a named link points.
+- Manage access: invite people to your organization, change their roles, and disconnect a service.
+- Send: only feedback to the MoonHeron team. Invites don't send email.
 
-Adding a provider account (for a service you already use, such as Stripe or
-PostHog) creates an empty one: you open its MoonHeron page and connect your
-account there. The tools never sign up at a service or ask for a key.
+You connect a service like Stripe or PostHog by signing in on MoonHeron's own site, never in chat. MoonHeron never makes payments.
 
 ## Install
 
