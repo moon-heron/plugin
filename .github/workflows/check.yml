@@ -1,7 +1,6 @@
 # Required before a pull request merges into main (ruleset `main`). The Claude
-# directory publishes each new commit on main as a version, so anthropic's
-# `version` must rise with every merge. openai/ is frozen at 0.1.7 while OpenAI
-# reviews it, so it is not checked against anthropic/.
+# directory publishes each new commit on main as a version, so `version` must
+# agree across anthropic/ and openai/ and rise with every merge.
 name: check
 
 on:
@@ -19,6 +18,15 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Manifest versions agree
+        run: |
+          claude_v=$(jq -r .version anthropic/.claude-plugin/plugin.json)
+          openai_v=$(jq -r .version openai/plugin.json)
+          if [ "$claude_v" != "$openai_v" ]; then
+            echo "::error::versions differ: anthropic $claude_v, openai $openai_v"
+            exit 1
+          fi
+
       - name: Version rises
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
@@ -34,15 +42,19 @@ jobs:
           cur=$(jq -r .version anthropic/.claude-plugin/plugin.json)
           highest=$(printf '%s\n%s\n' "$prev" "$cur" | sort -V | tail -1)
           if [ "$cur" = "$prev" ] || [ "$highest" != "$cur" ]; then
-            echo "::error::raise anthropic version above $prev"
+            echo "::error::raise version above $prev in both manifests"
             exit 1
           fi
 
       - name: Shared copies match their sources
         run: |
-          cmp README.md anthropic/README.md
-          cmp LICENSE anthropic/LICENSE
+          for host in anthropic openai; do
+            cmp README.md "$host/README.md"
+            cmp LICENSE "$host/LICENSE"
+          done
           cmp assets/icon.png anthropic/.claude-plugin/icon.png
+          cmp assets/icon.png openai/assets/icon.png
+          cmp anthropic/skills/moonheron/SKILL.md openai/skills/moonheron/SKILL.md
 
       - name: Validate
         run: |

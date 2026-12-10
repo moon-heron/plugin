@@ -4,11 +4,9 @@
 # takes its ZIP.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+v=$(jq -r .version openai/plugin.json)
 mkdir -p dist
 rm -f dist/*.zip
-for host in anthropic openai; do
-  m=$host/plugin.json; [ "$host" = anthropic ] && m=anthropic/.claude-plugin/plugin.json
-  v=$(jq -r .version "$m")
-  git archive --format=zip -o "dist/moonheron-$host-$v.zip" "HEAD:$host"
-done
+git archive --format=zip -o "dist/moonheron-anthropic-$v.zip" HEAD:anthropic
+git archive --format=zip -o "dist/moonheron-openai-$v.zip" HEAD:openai
 ls dist

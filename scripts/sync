@@ -1,11 +1,17 @@
 #!/usr/bin/env bash
-# Copy shared files into anthropic/. Single sources:
+# Copy shared files into each host's folder. Single sources:
+#   skill   anthropic/skills/moonheron/SKILL.md (its own source since 0.1.8:
+#           no CLI or guide instructions, which the Claude directory's policy
+#           check refused in 0.1.7)
 #   README.md, LICENSE, assets/icon.png   this repo's root
-# anthropic/skills/moonheron/SKILL.md is its own source (no CLI or guide
-# instructions; the directory's policy check refused those in 0.1.7).
-# openai/ is frozen at 0.1.7 while OpenAI reviews it: sync leaves it alone.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-cp README.md LICENSE anthropic/
-mkdir -p anthropic/.claude-plugin
+skill=anthropic/skills/moonheron/SKILL.md
+mkdir -p openai/skills/moonheron
+cp "$skill" openai/skills/moonheron/SKILL.md
+for host in anthropic openai; do
+  cp README.md LICENSE "$host/"
+done
+mkdir -p anthropic/.claude-plugin openai/assets
 cp assets/icon.png anthropic/.claude-plugin/icon.png
+cp assets/icon.png openai/assets/icon.png
