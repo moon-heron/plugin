@@ -2,9 +2,20 @@
 
 MoonHeron is an agent-driven workspace that connects to any structured data (databases, APIs, files and more), queries across it with SQL, and presents results in beautifully crafted reports with charts, maps and tables. Hand it a question; when the report is ready you get a card with a link to open, share, or rerun it on fresh data.
 
-This plugin connects the hosted MoonHeron MCP server
-(`https://desk.moonheron.com/mcp`, OAuth sign-in) and adds the `moonheron`
-skill, which points the assistant at the server's own guide.
+## What the plugin connects to
+
+The plugin connects Claude to MoonHeron's server at
+`https://desk.moonheron.com/mcp`. You sign in with your MoonHeron account the
+first time; Claude never sees your password. The plugin runs nothing on your
+computer.
+
+When you ask Claude to use MoonHeron, Claude sends that server your question
+and the steps it takes to answer it: which data to bring in, the SQL queries
+to run, and the reports to save. The server sends back the results and a
+link to each report.
+
+The plugin also adds a short `moonheron` skill: tips for Claude on asking one
+question per report and showing the finished report.
 
 ## What the tools can change
 

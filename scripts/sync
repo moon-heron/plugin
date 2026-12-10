@@ -1,16 +1,11 @@
 #!/usr/bin/env bash
-# Copy shared files into each host's folder. Single sources:
-#   skill   the MoonHeron CLI in mono (crates/moonheron-cli/src/commands/agent/skill.md)
+# Copy shared files into anthropic/. Single sources:
 #   README.md, LICENSE, assets/icon.png   this repo's root
-# Set MOONHERON_MONO when mono isn't at ~/me/mono.
+# anthropic/skills/moonheron/SKILL.md is its own source (no CLI or guide
+# instructions; the directory's policy check refused those in 0.1.7).
+# openai/ is frozen at 0.1.7 while OpenAI reviews it: sync leaves it alone.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-skill="${MOONHERON_MONO:-$HOME/me/mono}/crates/moonheron-cli/src/commands/agent/skill.md"
-for host in anthropic openai; do
-  mkdir -p "$host/skills/moonheron"
-  cp "$skill" "$host/skills/moonheron/SKILL.md"
-  cp README.md LICENSE "$host/"
-done
-mkdir -p anthropic/.claude-plugin openai/assets
+cp README.md LICENSE anthropic/
+mkdir -p anthropic/.claude-plugin
 cp assets/icon.png anthropic/.claude-plugin/icon.png
-cp assets/icon.png openai/assets/icon.png
