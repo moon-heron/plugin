@@ -1,14 +1,15 @@
 #!/usr/bin/env bash
 # Copy shared files into each host's folder. Single sources:
-#   skill   the MoonHeron CLI in mono (crates/moonheron-cli/src/commands/agent/skill.md)
+#   skill   anthropic/skills/moonheron/SKILL.md (its own source since 0.1.8:
+#           no CLI or guide instructions, which the Claude directory's policy
+#           check refused in 0.1.7)
 #   README.md, LICENSE, assets/icon.png   this repo's root
-# Set MOONHERON_MONO when mono isn't at ~/me/mono.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-skill="${MOONHERON_MONO:-$HOME/me/mono}/crates/moonheron-cli/src/commands/agent/skill.md"
+skill=anthropic/skills/moonheron/SKILL.md
+mkdir -p openai/skills/moonheron
+cp "$skill" openai/skills/moonheron/SKILL.md
 for host in anthropic openai; do
-  mkdir -p "$host/skills/moonheron"
-  cp "$skill" "$host/skills/moonheron/SKILL.md"
   cp README.md LICENSE "$host/"
 done
 mkdir -p anthropic/.claude-plugin openai/assets

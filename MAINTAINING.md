@@ -6,9 +6,12 @@
 | `openai/` | ChatGPT and Codex (portal ZIP) | `plugin.json`, `mcp.json` (Agent Plugins format) |
 
 Both carry the same skill, README, LICENSE and icon. `scripts/sync` copies
-them from one source each (the skill comes from the MoonHeron CLI in mono,
-`crates/moonheron-cli/src/commands/agent/skill.md`), and `scripts/build` zips
-each folder into `dist/`. Edit the sources, never the copies.
+them from one source each (the skill's source is
+`anthropic/skills/moonheron/SKILL.md`), and `scripts/build` zips each folder
+into `dist/`. The skill stays short, with no CLI or guide instructions: the
+Claude directory's policy check refused those in 0.1.7, and the server's own
+instructions already point Claude to `guide`. It no longer copies the
+MoonHeron CLI's skill in mono. Edit the sources, never the copies.
 
 `README.md` is the listing description, so it speaks to users only; notes
 for maintainers go here. This file is not synced.
