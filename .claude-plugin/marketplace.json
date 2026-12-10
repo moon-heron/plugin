@@ -8,10 +8,10 @@
     {
       "name": "moonheron",
       "source": "./anthropic",
-      "description": "Hand a question to MoonHeron: it imports data, runs SQL across sources and returns an annotated report when it's ready."
+      "description": "Connects to and cross-references any structured data (databases, APIs, files and more), and returns beautifully crafted reports with charts, maps and tables."
     }
   ],
   "metadata": {
-    "description": "MoonHeron: hand data questions to an analyst that imports, queries and reports."
+    "description": "Connects to and cross-references any structured data (databases, APIs, files and more), and returns beautifully crafted reports with charts, maps and tables."
   }
 }

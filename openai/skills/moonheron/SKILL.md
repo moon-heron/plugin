@@ -1,6 +1,6 @@
 ---
 name: moonheron
-description: A low-touch, high-signal data analyst. MoonHeron is an agent-driven workspace that connects to any structured data (databases, APIs, files and more), queries across it with SQL, and presents results in beautifully crafted UIs. Use when the user mentions MoonHeron or wants a question answered from data.
+description: A low-touch, high-signal data analyst. MoonHeron is an agent-driven workspace that connects to and cross-references any structured data (databases, APIs, files and more), and presents results in beautifully crafted reports with charts, maps and tables. Use when the user mentions MoonHeron or wants a question answered from data.
 ---
 
 # MoonHeron

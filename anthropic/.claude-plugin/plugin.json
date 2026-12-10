@@ -1,7 +1,8 @@
 {
   "name": "moonheron",
-  "version": "0.1.8",
-  "description": "Hand a question to MoonHeron: it imports data, runs SQL across sources and returns an annotated report when it's ready.",
+  "version": "0.1.9",
+  "displayName": "MoonHeron",
+  "description": "Connects to and cross-references any structured data (databases, APIs, files and more), and returns beautifully crafted reports with charts, maps and tables.",
   "author": {
     "name": "MoonHeron, Inc.",
     "email": "support@moonheron.com",
